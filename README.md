@@ -45,7 +45,7 @@ Fixes that are useful beyond Photon are offered back to [Immich](https://github.
 ## Security
 
 Please report vulnerabilities in Photon privately via
-[GitHub private vulnerability reporting](https://github.com/aurekasystems/photon/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/aureka-systems/photon/security/advisories/new).
 Vulnerabilities in the upstream Immich code should be reported to the
 [Immich project](https://github.com/immich-app/immich/security) directly.
 
