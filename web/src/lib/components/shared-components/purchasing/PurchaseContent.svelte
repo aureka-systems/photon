@@ -40,7 +40,6 @@
   {/if}
 
   <Text>{$t('purchase_product_key_description')}</Text>
-  <Text fontWeight="bold">{$t('purchase_product_key_excludes_backups')}</Text>
 
   {#if showMessage}
     <div class="mt-2">

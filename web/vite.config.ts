@@ -187,11 +187,6 @@ export default defineConfig({
     env: {
       TZ: 'UTC',
     },
-    server: {
-      deps: {
-        inline: ['@futo-org/backups-orchestrator-ui', '@material-symbols/svg-400'],
-      },
-    },
     name: 'web:unit',
     include: ['src/**/*.{test,spec}.{js,ts}'],
     setupFiles: ['./test/unit/setup.ts'],

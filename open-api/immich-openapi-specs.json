@@ -25300,8 +25300,7 @@
           "start",
           "end",
           "select_database_restore",
-          "restore_database",
-          "rollback"
+          "restore_database"
         ],
         "type": "string"
       },
@@ -25377,10 +25376,6 @@
             "type": "boolean"
           },
           "error": {
-            "type": "string"
-          },
-          "futoBackupsJobId": {
-            "description": "FUTO Backups job ID",
             "type": "string"
           },
           "progress": {
@@ -30927,14 +30922,6 @@
           },
           "restoreBackupFilename": {
             "description": "Restore backup filename",
-            "type": "string"
-          },
-          "rollbackRepositoryId": {
-            "description": "Rollback repository ID",
-            "type": "string"
-          },
-          "rollbackSnapshotId": {
-            "description": "Rollback snapshot ID",
             "type": "string"
           }
         },
