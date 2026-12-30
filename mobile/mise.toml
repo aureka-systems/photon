@@ -7,18 +7,6 @@ ruby = "3.4.12"
 version = "3.47.9"
 postinstall = "bash {{config_root}}/ios/scripts/xcode_flutter_patch.sh"
 
-[tools."github:CQLabs/homebrew-dcm"]
-version = "1.39.1"
-bin = "dcm"
-postinstall = "chmod +x \"$MISE_TOOL_INSTALL_PATH/dcm\" || true"
-
-[tools."github:CQLabs/homebrew-dcm".platforms]
-linux-x64 = { asset_pattern = "dcm-linux-x64-release.zip" }
-linux-arm64 = { asset_pattern = "dcm-linux-arm-release.zip" }
-macos-x64 = { asset_pattern = "dcm-macos-x64-release.zip" }
-macos-arm64 = { asset_pattern = "dcm-macos-arm-release.zip" }
-windows-x64 = { asset_pattern = "dcm-windows-release.zip" }
-
 [tasks.clean]
 description = "Clean all build/codegen artifacts"
 run = [
@@ -121,20 +109,12 @@ run = "flutter test"
 [tasks.analyze]
 alias = "lint"
 description = "Analyze Dart code"
-usage = '''
-flag "--full" help="Check for unused code" default=#false
-'''
-depends = ["analyze:dart", "analyze:dcm"]
-run = '''
-if [ "${usage_full}" = "true" ]; then
-  mise run analyze:unused
-fi
-'''
+depends = ["analyze:dart"]
 
 [tasks."analyze-fix"]
 alias = "lint-fix"
 description = "Auto-fix Dart code"
-depends = ["analyze-fix:dart", "analyze-fix:dcm"]
+depends = ["analyze-fix:dart"]
 
 [tasks.format]
 description = "Format Dart code"
@@ -221,24 +201,10 @@ description = "Run Dart analysis"
 hide = true
 run = "dart analyze --fatal-infos"
 
-[tasks."analyze:dcm"]
-description = "Run Dart Code Metrics"
-hide = true
-run = "dcm analyze lib --fatal-style --fatal-warnings"
-
-[tasks."analyze:unused"]
-description = "Find unused code"
-run = "dcm check-unused-code lib test integration_test --concise"
-
 [tasks."analyze-fix:dart"]
 description = "Auto-fix Dart analysis"
 hide = true
 run = "dart fix --apply"
-
-[tasks."analyze-fix:dcm"]
-description = "Auto-fix Dart Code Metrics"
-hide = true
-run = "dcm fix lib"
 
 
 [tasks.checklist]
