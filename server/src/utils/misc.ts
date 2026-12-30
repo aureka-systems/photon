@@ -11,6 +11,7 @@ import {
 import { get, isArray, isDate, isEmpty, isObject, orderBy, unset } from 'lodash-es';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { brand } from 'src/branding.js';
 import { CLIP_MODEL_INFO, JOBS_ASSET_PAGINATION_SIZE, endpointTags, serverVersion } from 'src/constants.js';
 import { extraModels } from 'src/decorators.js';
 import { SystemConfig } from 'src/dtos/config.dto.js';
@@ -49,7 +50,7 @@ export const getMethodNames = (instance: any) => {
   return methods;
 };
 
-export const getExternalDomain = (server: SystemConfig['server'], defaultDomain = 'https://my.immich.app') =>
+export const getExternalDomain = (server: SystemConfig['server'], defaultDomain: string = brand.linkUrl) =>
   server.externalDomain || defaultDomain;
 
 /** @returns a list of strings representing the keys of the object in dot notation */
@@ -366,7 +367,7 @@ export const useSwagger = (app: INestApplication, { write }: { write: boolean })
     },
     jsonDocumentUrl: '/api/spec.json',
     yamlDocumentUrl: '/api/spec.yaml',
-    customSiteTitle: 'Immich API Documentation',
+    customSiteTitle: `${brand.name} API Documentation`,
   };
 
   SwaggerModule.setup('doc', app, specification, customOptions);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { brand } from '#lib/branding.ts';
   import { copyToClipboard } from '#lib/utils.ts';
   import {
     Card,
@@ -66,13 +67,13 @@
         </CardBody>
 
         <CardFooter class="items-start">
-          <Link href="https://discord.immich.app" class="flex grow basis-0 justify-center">
+          <Link href={brand.issuesUrl} class="flex grow basis-0 justify-center">
             <VStack>
               <Icon icon={mdiMessage} size="24" />
               <Text size="small" class="text-center">{$t('get_help')}</Text>
             </VStack>
           </Link>
-          <Link href="https://github.com/immich-app/immich/releases" class="flex grow basis-0 justify-center">
+          <Link href={brand.releasesUrl} class="flex grow basis-0 justify-center">
             <VStack>
               <Icon icon={mdiPartyPopper} size="24" />
               <Text size="small" class="text-center">{$t('read_changelog')}</Text>

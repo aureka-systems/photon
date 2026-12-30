@@ -1,0 +1,24 @@
+{
+  "name": "Aureka Photos",
+  "description": "Private photo and video cloud, hosted in Europe.",
+  "publisher": "Aureka Systems e.U.",
+  "urls": {
+    "home": "https://aureka.photos",
+    "source": "https://github.com/aureka-systems/photon",
+    "issues": "https://github.com/aureka-systems/photon/issues",
+    "releases": "https://github.com/aureka-systems/photon/releases",
+    "security": "https://github.com/aureka-systems/photon/security/advisories/new",
+    "upstream": "https://github.com/immich-app/immich"
+  },
+  "linkHost": "my.aureka.photos",
+  "colors": {
+    "background": "#17324d",
+    "primaryLight": "#2f5f86",
+    "primaryDark": "#9fd0ef"
+  },
+  "app": {
+    "id": "at.aureka.photos",
+    "scheme": "at.aureka.photos",
+    "iosGroup": "group.at.aureka.photos.share"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "background_color": "#ffffff",
-  "description": "Self-hosted photo and video backup solution directly from your mobile phone.",
+  "description": "Private photo and video cloud, hosted in Europe.",
   "dir": "auto",
   "display": "standalone",
   "icons": [
@@ -18,8 +18,8 @@
     }
   ],
   "lang": "en",
-  "name": "Immich",
-  "short_name": "Immich",
+  "name": "Aureka Photos",
+  "short_name": "Aureka Photos",
   "shortcuts": [
     {
       "name": "Photos",

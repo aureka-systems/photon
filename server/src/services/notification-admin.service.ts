@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import { brand } from 'src/branding.js';
 import { AuthDto } from 'src/dtos/auth.dto.js';
 import { SystemConfigAppriseDto, SystemConfigSmtpDto } from 'src/dtos/config.dto.js';
 import { NotificationCreateDto, mapNotification } from 'src/dtos/notification.dto.js';
@@ -49,7 +50,7 @@ export class NotificationAdminService extends BaseService {
     });
     const { messageId } = await this.emailRepository.sendEmail({
       to: user.email,
-      subject: 'Test email from Immich',
+      subject: `Test email from ${brand.name}`,
       html,
       text,
       from: dto.from,

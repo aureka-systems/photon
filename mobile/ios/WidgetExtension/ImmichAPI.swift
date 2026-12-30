@@ -18,14 +18,19 @@ enum FetchError: Error {
   case fetchFailed
 }
 
+enum Brand {
+  static let name = Bundle.main.object(forInfoDictionaryKey: "BrandName") as? String ?? ""
+  static let scheme = Bundle.main.object(forInfoDictionaryKey: "BrandScheme") as? String ?? ""
+}
+
 extension WidgetError: LocalizedError {
   public var errorDescription: String? {
     switch self {
     case .noLogin:
-      return "Login to Immich"
+      return "Login to \(Brand.name)"
 
     case .fetchFailed:
-      return "Unable to connect to Immich"
+      return "Unable to connect to \(Brand.name)"
 
     case .albumNotFound:
       return "Album not found"
@@ -48,7 +53,7 @@ struct Asset: Codable {
   let type: AssetType
 
   var deepLink: URL? {
-    return URL(string: "immich://asset?id=\(id)")
+    return URL(string: "\(Brand.scheme)://asset?id=\(id)")
   }
 }
 

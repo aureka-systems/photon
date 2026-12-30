@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Link, Section, Text } from 'react-email';
+import { brand } from 'src/branding.js';
 import { ImmichButton } from 'src/emails/components/button.component.js';
 import ImmichLayout from 'src/emails/components/immich.layout.js';
 import { WelcomeEmailProps } from 'src/repositories/email.repository.js';
@@ -40,7 +41,7 @@ export const WelcomeEmail = ({ baseUrl, displayName, username, password, customT
       preview={
         customTemplate
           ? templatePreview(customTemplate, usableTemplateVariables)
-          : 'You have been invited to a new Immich instance.'
+          : `You have been invited to a new ${brand.name} instance.`
       }
     >
       {customTemplate && (

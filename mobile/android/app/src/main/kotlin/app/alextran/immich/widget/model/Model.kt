@@ -1,5 +1,6 @@
 package app.alextran.immich.widget.model
 
+import app.alextran.immich.BuildConfig
 import android.graphics.Bitmap
 import androidx.datastore.preferences.core.*
 
@@ -80,5 +81,5 @@ fun imageFilename(id: String): String {
 }
 
 fun assetDeeplink(asset: Asset): String {
-  return "immich://asset?id=${asset.id}"
+  return "${BuildConfig.BRAND_SCHEME}://asset?id=${asset.id}"
 }

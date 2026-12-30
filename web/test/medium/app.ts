@@ -1,3 +1,4 @@
+import { brand } from '#lib/branding.ts';
 import { Route } from '#lib/route.ts';
 import type { MockData } from '#test/common/data.ts';
 import type { AssetResponseDto, IntegrityReport } from '@immich/sdk';
@@ -268,7 +269,7 @@ export const createApp = (page: Page, data: MockData) => {
     },
 
     navbar: {
-      logoLink: link('Immich logo'),
+      logoLink: link(`${brand.name} logo`),
       avatar: accountButton,
       avatarImage: accountButton.getByRole('img'),
       editAvatarButton: button('edit_avatar'),

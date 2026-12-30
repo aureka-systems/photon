@@ -1,5 +1,6 @@
 package app.alextran.immich.widget
 
+import app.alextran.immich.BuildConfig
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -49,7 +50,7 @@ class PhotoWidget : GlanceAppWidget() {
           .fillMaxSize()
           .background(GlanceTheme.colors.background)
           .clickable {
-            val intent = Intent(Intent.ACTION_VIEW, deeplinkURL ?: "immich://".toUri())
+            val intent = Intent(Intent.ACTION_VIEW, deeplinkURL ?: "${BuildConfig.BRAND_SCHEME}://".toUri())
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             context.startActivity(intent)
           }
@@ -99,7 +100,7 @@ class PhotoWidget : GlanceAppWidget() {
                 modifier = GlanceModifier.fillMaxWidth().padding(16.dp),
                 contentAlignment = Alignment.Center
               ) {
-                Text("Log in to your Immich server", style = TextStyle(textAlign = TextAlign.Center, color = GlanceTheme.colors.primary))
+                Text("Log in to your ${BuildConfig.BRAND_NAME} server", style = TextStyle(textAlign = TextAlign.Center, color = GlanceTheme.colors.primary))
               }
             } else {
               Row(

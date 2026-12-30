@@ -8,6 +8,7 @@ import type {
 import aaguids from 'aaguids';
 import { DateTime, Duration } from 'luxon';
 import { IncomingHttpHeaders } from 'node:http';
+import { brand } from 'src/branding.js';
 import { OnJob } from 'src/decorators.js';
 import { AuthDto, LoginResponseDto } from 'src/dtos/auth.dto.js';
 import { SystemConfig } from 'src/dtos/config.dto.js';
@@ -27,7 +28,7 @@ import type { LoginDetails } from 'src/services/auth.service.js';
 import { BaseService } from 'src/services/base.service.js';
 import { findOrFail } from 'src/utils/misc.js';
 
-const RP_NAME = 'Immich';
+const RP_NAME = brand.name;
 
 const CHALLENGE_TTL = Duration.fromObject({ minutes: 5 });
 

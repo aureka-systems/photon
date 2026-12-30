@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { brand } from '#lib/branding.ts';
   import { getPagesProvider, getSettingsProvider } from '#lib/commands.ts';
   import OnEvents from '#lib/components/OnEvents.svelte';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
@@ -13,15 +14,9 @@
   import { getUiTranslations } from '#lib/utils/ui-translations.ts';
   import { getServerConfig } from '@immich/sdk';
   import {
-    CORE_PAGE_COMMANDS,
     CommandPaletteProvider,
-    MOBILE_APP_COMMANDS,
-    OTHER_SITE_COMMANDS,
-    PROJECT_SUPPORT_COMMANDS,
-    SOCIAL_COMMANDS,
     ScreencastOverlay,
     TooltipProvider,
-    defaultProvider,
     modalManager,
     setLocale,
     setTranslations,
@@ -212,7 +207,7 @@
 <VersionAnnouncement />
 
 <svelte:head>
-  <title>{page.data.meta?.title || 'Web'} - Immich</title>
+  <title>{page.data.meta?.title || 'Web'} - {brand.name}</title>
   <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
   <meta name="theme-color" content="white" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
@@ -234,16 +229,6 @@
     <UploadPanel />
     <ScreencastOverlay />
 
-    <CommandPaletteProvider
-      providers={[
-        getPagesProvider($t),
-        getSettingsProvider($t),
-        defaultProvider({ name: $t('documentation'), types: ['doc', 'documentation'], actions: CORE_PAGE_COMMANDS }),
-        defaultProvider({ name: $t('support'), actions: PROJECT_SUPPORT_COMMANDS }),
-        defaultProvider({ name: 'Socials', types: ['social', 'socials'], actions: SOCIAL_COMMANDS }),
-        defaultProvider({ name: $t('mobile_app'), actions: MOBILE_APP_COMMANDS }),
-        defaultProvider({ name: 'Sites', types: ['site', 'sites'], actions: OTHER_SITE_COMMANDS }),
-      ]}
-    />
+    <CommandPaletteProvider providers={[getPagesProvider($t), getSettingsProvider($t)]} />
   </TooltipProvider>
 </QueryClientProvider>

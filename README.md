@@ -20,7 +20,11 @@ Photon is the foundation of [aureka.photos](https://aureka.photos), a service by
 
 ## Differences from Immich
 
-There are no functional changes yet. Changes made in this fork will be listed here.
+- The apps and the web interface are called **Aureka Photos** and have their own logo and colors. Name, logo, links and
+  app IDs are set in one place, see [branding/](branding/README.md).
+- The purchase and supporter pages of Immich are removed, because payments there go to the Immich project, not to us.
+- The check for new Immich versions is off by default.
+- The FUTO Backups integration is removed, because its license does not allow commercial use.
 
 ## Development
 

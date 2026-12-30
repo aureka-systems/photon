@@ -1,3 +1,4 @@
+import { brand } from 'src/branding.js';
 import { SystemConfig, defaults } from 'src/dtos/config.dto.js';
 import { EmailTemplate } from 'src/repositories/email.repository.js';
 import { Resource } from 'src/resource-paths.js';
@@ -62,11 +63,11 @@ describe(NotificationAdminService.name, () => {
       await expect(sut.sendTestEmail('', smtpTransport.notifications.smtp)).resolves.not.toThrow();
       expect(mocks.email.renderEmail).toHaveBeenCalledWith({
         template: EmailTemplate.TEST_EMAIL,
-        data: { baseUrl: 'https://my.immich.app', displayName: userStub.admin.name },
+        data: { baseUrl: brand.linkUrl, displayName: userStub.admin.name },
       });
       expect(mocks.email.sendEmail).toHaveBeenCalledWith(
         expect.objectContaining({
-          subject: 'Test email from Immich',
+          subject: `Test email from ${brand.name}`,
           smtp: smtpTransport.notifications.smtp.transport,
         }),
       );
@@ -86,7 +87,7 @@ describe(NotificationAdminService.name, () => {
       });
       expect(mocks.email.sendEmail).toHaveBeenCalledWith(
         expect.objectContaining({
-          subject: 'Test email from Immich',
+          subject: `Test email from ${brand.name}`,
           smtp: smtpTransport.notifications.smtp.transport,
         }),
       );
@@ -103,11 +104,11 @@ describe(NotificationAdminService.name, () => {
       ).resolves.not.toThrow();
       expect(mocks.email.renderEmail).toHaveBeenCalledWith({
         template: EmailTemplate.TEST_EMAIL,
-        data: { baseUrl: 'https://my.immich.app', displayName: userStub.admin.name },
+        data: { baseUrl: brand.linkUrl, displayName: userStub.admin.name },
       });
       expect(mocks.email.sendEmail).toHaveBeenCalledWith(
         expect.objectContaining({
-          subject: 'Test email from Immich',
+          subject: `Test email from ${brand.name}`,
           smtp: smtpTransport.notifications.smtp.transport,
           replyTo: 'demo@immich.app',
         }),

@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:my.immich.app</string>
+		<string>applinks:$(BRAND_LINK_HOST)</string>
 	</array>
 	<key>com.apple.developer.networking.wifi-info</key>
 	<true/>

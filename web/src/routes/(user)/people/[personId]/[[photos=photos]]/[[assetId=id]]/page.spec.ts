@@ -1,3 +1,4 @@
+import { brand } from '#lib/branding.ts';
 import { queryClient } from '#lib/queries/client.ts';
 import { getPersonQuery } from '#lib/queries/person.query.ts';
 import { Route } from '#lib/route.ts';
@@ -177,7 +178,7 @@ test('shows an error when favoriting fails', async ({ data, router, render, sett
 
   expect(api.updatePerson).toHaveBeenCalledWith({ params: { id: person.id }, body: { isFavorite: true } });
   expect(logger.error).toHaveBeenCalledWith(/handleError/);
-  await expect.element(app.toast('Server error\n(Immich Server Error)')).toBeVisible();
+  await expect.element(app.toast(`Server error\n(${brand.name} Server Error)`)).toBeVisible();
   await expect.element(app.toast('added_to_favorites')).not.toBeInTheDocument();
 });
 

@@ -1,5 +1,6 @@
 package app.alextran.immich.widget
 
+import app.alextran.immich.BuildConfig
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
@@ -108,7 +109,7 @@ class ImageDownloadWorker(
             glanceId,
             "",
             "",
-            "immich://",
+            "${BuildConfig.BRAND_SCHEME}://",
             WidgetState.LOG_IN
           )
         }

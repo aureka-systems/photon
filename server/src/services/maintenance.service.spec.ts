@@ -175,9 +175,7 @@ describe(MaintenanceService.name, () => {
           username: '',
         }),
       ).resolves.toEqual(
-        expect.stringMatching(
-          /^https:\/\/my.immich.app\/maintenance\?token=[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$/,
-        ),
+        expect.stringMatching(/^https:\/\/[^/]+\/maintenance\?token=[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]*$/),
       );
 
       expect(mocks.systemMetadata.get).toHaveBeenCalledTimes(2);

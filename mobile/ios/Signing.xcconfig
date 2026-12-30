@@ -10,20 +10,22 @@
 //     IMMICH_BUNDLE_ID_DEV = com.customuniqueid.immichdev
 //     IMMICH_GROUP_ID = group.com.customuniqueid.immich
 
+#include "Branding.xcconfig"
+
 // Apple Developer Team ID used for automatically provisioning signing credentials
-IMMICH_TEAM_ID = 2W7AC6T8T5
+IMMICH_TEAM_ID =
 
 // Root bundle identifier for the Release configuration.
 // Extension suffixes (`.ShareExtension`/`.Widget`) will be appended
-IMMICH_BUNDLE_ID_PROD = app.alextran.immich
+IMMICH_BUNDLE_ID_PROD = $(BRAND_BUNDLE_ID)
 
 // Root bundle identifier for the Debug and Profile configurations.
 // Build scheme suffixes (`.debug`/`.profile`) will be appended
-IMMICH_BUNDLE_ID_DEV = app.futo.immich
+IMMICH_BUNDLE_ID_DEV = $(BRAND_BUNDLE_ID)
 
 // Root App Group identifier.
 // Build scheme suffixes (`.debug`/`.profile`) will be appended
-IMMICH_GROUP_ID = group.app.immich.share
+IMMICH_GROUP_ID = $(BRAND_GROUP_ID)
 
 // Optional per-developer configuration override
 #include? "Signing.local.xcconfig"
