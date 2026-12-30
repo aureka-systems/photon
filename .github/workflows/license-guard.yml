@@ -1,0 +1,27 @@
+name: License Guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  futo-packages:
+    name: No non-commercial FUTO packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # FUTO Backups is under the Source First License 1.1 (non-commercial use only).
+      # Upstream Immich bundles it, so every upstream merge can bring it back.
+      - name: Search for FUTO packages and images
+        run: |
+          if git grep -nE '@futo-org/|ghcr\.io/futo-org/' -- . ':!.github/workflows/license-guard.yml'; then
+            echo '::error::FUTO packages are licensed for non-commercial use only and must not be part of Photon.'
+            exit 1
+          fi
