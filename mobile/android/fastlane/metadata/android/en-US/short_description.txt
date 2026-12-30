@@ -1,1 +1,1 @@
-This is a client app for the self-hostable Immich Server
+Private photo and video cloud, hosted in Europe.

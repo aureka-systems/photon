@@ -184,6 +184,7 @@ description = "Generate i18n loader"
 hide = true
 run = [
   "dart run easy_localization:generate -S ../i18n",
+  "dart run bin/apply_brand.dart",
   "dart format lib/generated/codegen_loader.g.dart",
 ]
 depends = ["//:open-api-dart"]

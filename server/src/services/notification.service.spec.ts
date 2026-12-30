@@ -1,3 +1,4 @@
+import { brand } from 'src/branding.js';
 import { AdminConfigDto, SystemConfig, defaults } from 'src/dtos/config.dto.js';
 import { AssetFileType, JobName, JobStatus, UserMetadataKey } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
@@ -388,7 +389,7 @@ describe(NotificationService.name, () => {
       await expect(sut.handleUserSignup({ id: '' })).resolves.toBe(JobStatus.Success);
       expect(mocks.job.queue).toHaveBeenCalledWith({
         name: JobName.SendMail,
-        data: expect.objectContaining({ subject: 'Welcome to Immich' }),
+        data: expect.objectContaining({ subject: `Welcome to ${brand.name}` }),
       });
     });
   });

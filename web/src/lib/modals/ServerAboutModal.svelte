@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { brand } from '#lib/branding.ts';
   import ServerAboutItem from '#lib/components/ServerAboutItem.svelte';
   import { locale } from '#lib/stores/preferences.store.ts';
   import { type ServerAboutResponseDto, type ServerVersionHistoryResponseDto } from '@immich/sdk';
-  import { Alert, Label, Modal, ModalBody } from '@immich/ui';
+  import { Alert, Label, Link, Modal, ModalBody, Text } from '@immich/ui';
   import { DateTime } from 'luxon';
   import { t } from 'svelte-i18n';
 
@@ -22,7 +23,11 @@
         <Alert color="warning" title={$t('main_branch_warning')} class="col-span-full" size="small" />
       {/if}
 
-      <ServerAboutItem id="immich" title="Immich" version={info.version} versionHref={info.versionUrl} />
+      <Text size="small" class="col-span-full">
+        {$t('brand_license_notice', { values: { name: brand.name } })}
+        <Link href={brand.upstreamUrl}>{brand.upstreamName}</Link>, <Link href={brand.sourceUrl}>{$t('source')}</Link>
+      </Text>
+      <ServerAboutItem id="immich" title={brand.upstreamName} version={info.version} versionHref={info.versionUrl} />
       <ServerAboutItem id="exif" title="ExifTool" version={info.exiftool} />
       <ServerAboutItem id="nodejs" title="Node.js" version={info.nodejs} />
       <ServerAboutItem id="libvips" title="Libvips" version={info.libvips} />

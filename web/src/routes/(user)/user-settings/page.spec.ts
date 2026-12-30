@@ -14,7 +14,7 @@ import {
 } from '@immich/sdk';
 import { expect, vi } from 'vitest';
 import { render as renderModal } from 'vitest-browser-svelte';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import Page from './+page.svelte';
 import { load } from './+page.ts';
 
@@ -673,81 +673,12 @@ test('shows the usage statistics', async ({ data, router, render, settle, api, a
   });
 });
 
-const serverKey = 'IMSV-AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-GGGG-HHHH';
-
-test('removes the individual product key', async ({ data, router, render, settle, api, app }) => {
-  data.user.license = factory.license();
-  await router.goto(Route.userSettings({ isOpen: OpenQueryParam.PURCHASE_SETTINGS }));
+test('does not offer the purchase settings', async ({ router, render, settle }) => {
+  await router.goto(Route.userSettings());
   await render(Page, load);
   await settle();
 
-  await app.settings.purchase.removeKeyButton.click();
-  await app.cancelButton.click();
-  await settle();
-
-  expect(api.deleteUserLicense).not.toHaveBeenCalled();
-
-  await app.settings.purchase.removeKeyButton.click();
-  await app.settings.purchase.removeButton.click();
-  await settle();
-
-  expect(api.deleteUserLicense).toHaveBeenCalled();
-  expect(api.deleteServerLicense).not.toHaveBeenCalled();
-  await expect.element(app.settings.purchase.productKeyInput).toBeVisible();
-});
-
-test('removes the server product key', async ({ data, router, render, settle, api, app }) => {
-  data.setServerLicense({ licenseKey: serverKey, activationKey: 'activation-key' });
-  await router.goto(Route.userSettings({ isOpen: OpenQueryParam.PURCHASE_SETTINGS }));
-  await render(Page, load);
-  await settle();
-
-  await app.settings.purchase.removeKeyButton.click();
-  await app.cancelButton.click();
-  await settle();
-
-  expect(api.deleteServerLicense).not.toHaveBeenCalled();
-
-  await app.settings.purchase.removeKeyButton.click();
-  await app.settings.purchase.removeButton.click();
-  await settle();
-
-  expect(api.deleteServerLicense).toHaveBeenCalled();
-  expect(api.deleteUserLicense).not.toHaveBeenCalled();
-  await expect.element(app.settings.purchase.productKeyInput).toBeVisible();
-});
-
-test('shows when the server license was activated', async ({ data, router, render, app }) => {
-  data.setServerLicense({ licenseKey: serverKey, activationKey: 'activation-key' });
-  await router.goto(Route.userSettings({ isOpen: OpenQueryParam.PURCHASE_SETTINGS }));
-
-  await render(Page, load);
-
-  await expect.element(app.settings.purchase.activatedTime).toBeVisible();
-  await expect.element(app.settings.purchase.serverActivated).not.toBeInTheDocument();
-});
-
-test('shows the server as licensed when it has no license details', async ({ data, router, render, api, app }) => {
-  data.aboutInfo.licensed = true;
-  await router.goto(Route.userSettings({ isOpen: OpenQueryParam.PURCHASE_SETTINGS }));
-
-  await render(Page, load);
-
-  await expect.element(app.settings.purchase.serverActivated).toBeVisible();
-  expect(api.getServerLicense).toHaveBeenCalled();
-  await expect.element(app.settings.purchase.activatedTime).not.toBeInTheDocument();
-});
-
-test('shows the supporter badge', async ({ data, router, render, settle, api, app }) => {
-  data.user.license = factory.license();
-  await router.goto(Route.userSettings({ isOpen: OpenQueryParam.PURCHASE_SETTINGS }));
-  await render(Page, load);
-  await settle();
-
-  await app.settings.switch('show_supporter_badge').click();
-  await settle();
-
-  expect(api.updateMyPreferences).toHaveBeenCalledWith({ body: { purchase: { showSupportBadge: true } } });
+  await expect.element(page.getByText('user_purchase_settings', { exact: true })).not.toBeInTheDocument();
 });
 
 test('shows an error when linking the OAuth account fails', async ({ data, router, render, settle, api, logger }) => {

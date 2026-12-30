@@ -1,5 +1,5 @@
-app_identifier "app.alextran.immich" # The bundle identifier of your app
-apple_id "altran@futo.org" # Your Apple email address
+app_identifier File.read(File.expand_path("../Branding.xcconfig", __dir__))[/^BRAND_BUNDLE_ID = (.+)$/, 1] # The bundle identifier of your app
+apple_id ENV["FASTLANE_APPLE_ID"] # Your Apple email address
 
 
 # For more information about the Appfile, see:

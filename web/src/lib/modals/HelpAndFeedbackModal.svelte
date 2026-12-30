@@ -1,10 +1,9 @@
 <script lang="ts">
-  import FormatMessage from '#lib/elements/FormatMessage.svelte';
+  import { brand } from '#lib/branding.ts';
   import { ExternalRoute } from '#lib/route.ts';
   import { type ServerAboutResponseDto } from '@immich/sdk';
   import { Heading, Icon, Link, Modal, ModalBody, Stack, Text } from '@immich/ui';
   import { mdiBugOutline, mdiFaceAgent, mdiGit, mdiGithub, mdiInformationOutline } from '@mdi/js';
-  import { siDiscord, type SimpleIcon } from 'simple-icons';
   import { t } from 'svelte-i18n';
 
   type Props = {
@@ -21,7 +20,7 @@
   );
 </script>
 
-{#snippet link(url: string | undefined, icon: string | SimpleIcon, text: string)}
+{#snippet link(url: string | undefined, icon: string, text: string)}
   {#if url}
     <div class="flex gap-2">
       <Icon {icon} size="1.5em" />
@@ -43,24 +42,16 @@
       </Stack>
     {/if}
 
-    <Heading size="tiny">{$t('official_immich_resources')}</Heading>
+    <Heading size="tiny">{brand.name}</Heading>
     <Text>
-      <FormatMessage key="support_ensure_latest">
-        {#snippet children({ message })}
-          <Link href="https://github.com/immich-app/immich/releases">{message}</Link>
-        {/snippet}
-      </FormatMessage>
+      {$t('brand_license_notice', { values: { name: brand.name } })}
+      <Link href={brand.upstreamUrl}>{brand.upstreamName}</Link>
     </Text>
 
     <Stack class="mt-5">
       {@render link(ExternalRoute.docs(), mdiInformationOutline, $t('documentation'))}
-      {@render link('https://github.com/immich-app/immich/', mdiGithub, $t('source'))}
-      {@render link('https://discord.immich.app', siDiscord, $t('discord'))}
-      {@render link(
-        'https://github.com/immich-app/immich/issues/new/choose',
-        mdiBugOutline,
-        $t('bugs_and_feature_requests'),
-      )}
+      {@render link(brand.sourceUrl, mdiGithub, $t('source'))}
+      {@render link(brand.issuesUrl, mdiBugOutline, $t('bugs_and_feature_requests'))}
     </Stack>
   </ModalBody>
 </Modal>

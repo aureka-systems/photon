@@ -14,5 +14,5 @@
   },
   "exclude": ["vite.config.ts", "src/service-worker/*"],
   "extends": "$app/tsconfig",
-  "include": ["src", "test/unit", "vite.config.ts"]
+  "include": ["src", "test/unit", "vite.config.ts", "brand-plugin.ts"]
 }

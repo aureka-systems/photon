@@ -17,11 +17,12 @@ default_platform(:ios)
 
 platform :ios do
   # Constants
-  TEAM_ID = "2W7AC6T8T5"
-  CODE_SIGN_IDENTITY = "Apple Distribution: FUTO Holdings, Inc. (#{TEAM_ID})"
-  BASE_BUNDLE_ID = "app.alextran.immich"
-  DEV_BUNDLE_ID  = "tech.futo.immich.testflight"
-  DEV_GROUP_ID   = "group.app.immich.share.testflight"
+  BRANDING = File.read(File.expand_path("../Branding.xcconfig", __dir__)).scan(/^(\w+) = (.+)$/).to_h
+  TEAM_ID = ENV["FASTLANE_TEAM_ID"].to_s
+  CODE_SIGN_IDENTITY = "Apple Distribution"
+  BASE_BUNDLE_ID = BRANDING["BRAND_BUNDLE_ID"]
+  DEV_BUNDLE_ID  = "#{BASE_BUNDLE_ID}.testflight"
+  DEV_GROUP_ID   = "#{BRANDING["BRAND_GROUP_ID"]}.testflight"
 
   # Helper method to get App Store Connect API key
   def get_api_key

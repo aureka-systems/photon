@@ -14,7 +14,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>${PRODUCT_NAME}</string>
+    <string>$(BRAND_NAME)</string>
     <key>CFBundleDocumentTypes</key>
     <array>
       <dict>
@@ -74,7 +74,7 @@
       <string>zh</string>
     </array>
     <key>CFBundleName</key>
-    <string>immich_mobile</string>
+    <string>$(BRAND_NAME)</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -100,7 +100,7 @@
         <string>Deep Link</string>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>immich</string>
+          <string>$(BRAND_SCHEME)</string>
         </array>
       </dict>
     </array>

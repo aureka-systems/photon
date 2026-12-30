@@ -707,6 +707,7 @@
   "birthday_memory_title": "Geburtstag von {name}",
   "birthday_memory_title_with_age": "Geburtstag von {name} · {age, plural, one {# Jahr alt} other {# Jahre alt}}",
   "blurred_background": "Unscharfer Hintergrund",
+  "brand_license_notice": "{name} ist eine geänderte Fassung des folgenden Open-Source-Projekts, lizenziert unter der GNU AGPL v3:",
   "browse_templates": "Vorlagen durchsuchen",
   "bugs_and_feature_requests": "Fehler & Verbesserungsvorschläge",
   "build": "Build",

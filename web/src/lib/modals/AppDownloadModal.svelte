@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { BasicModal, Button, Constants, appStoreBadge, playStoreBadge } from '@immich/ui';
-  import { mdiOpenInNew } from '@mdi/js';
+  import { BasicModal, Constants, appStoreBadge, playStoreBadge } from '@immich/ui';
   import { t } from 'svelte-i18n';
 
   type Props = {
@@ -11,10 +10,6 @@
 
 <BasicModal title={$t('app_download_links')} size="tiny" {onClose}>
   <div class="mx-auto flex max-w-50 flex-col gap-4">
-    <Button href={Constants.Get.FDroid} target="_blank" id="fdroid-link" trailingIcon={mdiOpenInNew}>
-      FUTO F-Droid
-    </Button>
-
     <a href={Constants.Get.Android} target="_blank" id="play-store-link">
       <img class="mt-2 w-full" alt="Get it on Google Play" src={playStoreBadge} />
     </a>

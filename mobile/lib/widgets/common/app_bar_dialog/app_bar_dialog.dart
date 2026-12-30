@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart' hide Store;
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:immich_mobile/constants/branding.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/models/server_info/server_disk_info.model.dart';
@@ -221,9 +222,7 @@ class ImmichAppBarDialog extends HookConsumerWidget {
             InkWell(
               onTap: () {
                 ContextHelper(context).pop();
-                unawaited(
-                  launchUrl(Uri.parse('https://github.com/immich-app/immich'), mode: LaunchMode.externalApplication),
-                );
+                unawaited(launchUrl(Uri.parse(kBrandSourceUrl), mode: LaunchMode.externalApplication));
               },
               child: Text(context.t.profile_drawer_github, style: context.textTheme.bodySmall),
             ),
@@ -238,6 +237,8 @@ class ImmichAppBarDialog extends HookConsumerWidget {
 
                 showLicensePage(
                   context: context,
+                  applicationName: kBrandName,
+                  applicationLegalese: kBrandLegalese,
                   applicationIcon: const Padding(
                     padding: EdgeInsetsGeometry.symmetric(vertical: 10),
                     child: ImmichLogo(size: 40),

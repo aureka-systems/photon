@@ -1,6 +1,7 @@
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { VerifiedAuthenticationResponse, VerifiedRegistrationResponse } from '@simplewebauthn/server';
 import { InsertResult } from 'kysely';
+import { brand } from 'src/branding.js';
 import { AuthChallengeType, JobStatus } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
 import { PasskeyService } from 'src/services/passkey.service.js';
@@ -22,7 +23,7 @@ const loginDetails = {
 const headers = { origin: 'https://immich.example' };
 
 const registrationOptions = {
-  rp: { id: 'immich.example', name: 'Immich' },
+  rp: { id: 'immich.example', name: brand.name },
   user: { id: 'user-handle', name: 'user@immich.cloud', displayName: 'User' },
   challenge: 'challenge',
   pubKeyCredParams: [{ alg: -7, type: 'public-key' as const }],
