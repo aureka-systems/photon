@@ -1,0 +1,14 @@
+title = "Photon secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated identifiers and test fixtures inherited from Immich"
+targetRules = ["generic-api-key"]
+paths = [
+  '''\.(spec|e2e-spec|test)\.ts$''',
+  '''(^|/)(test|tests|fixtures)/''',
+  '''(^|/)Podfile\.lock$''',
+  '''\.repository\.sql$''',
+]
